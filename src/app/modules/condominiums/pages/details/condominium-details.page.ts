@@ -118,7 +118,7 @@ interface Document {
                     </app-badge>
                   </td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ unit.resident || '-' }}</td>
-                  <td class="px-6 py-3 text-sm font-semibold text-secondary">{{ unit.monthlyFeeFormatted }}</td>
+                  <td class="px-6 py-3 text-sm font-semibold text-secondary">\${{ unit.monthlyFee }}</td>
                 </tr>
               </tbody>
             </table>
