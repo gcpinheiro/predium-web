@@ -4,8 +4,6 @@ import { DashboardPage } from './pages/dashboard/dashboard.page';
 export const dashboardRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: DashboardPage },
-    ],
+    children: [{ path: '', component: DashboardPage }],
   },
 ];

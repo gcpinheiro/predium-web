@@ -4,8 +4,6 @@ import { ReportsAnalyticsPage } from './pages/analytics/reports-analytics.page';
 export const reportsRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: ReportsAnalyticsPage },
-    ],
+    children: [{ path: '', component: ReportsAnalyticsPage }],
   },
 ];

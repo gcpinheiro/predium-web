@@ -1,6 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent, BadgeComponent, ButtonComponent, InputComponent } from '../../../../shared/components/index';
+import {
+  CardComponent,
+  BadgeComponent,
+  ButtonComponent,
+  InputComponent,
+} from '../../../../shared/components/index';
 
 interface Resident {
   id: number;
@@ -24,9 +29,7 @@ interface Resident {
           <h1 class="text-3xl font-bold text-secondary">Residents</h1>
           <p class="text-gray-600 mt-1">Manage resident information and status</p>
         </div>
-        <app-button variant="primary" size="lg">
-          Add Resident
-        </app-button>
+        <app-button variant="primary" size="lg"> Add Resident </app-button>
       </section>
 
       <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -65,7 +68,9 @@ interface Resident {
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label class="block text-sm font-medium text-secondary mb-2">Status</label>
-                <select class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+                <select
+                  class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+                >
                   <option value="">All Status</option>
                   <option value="active">Active</option>
                   <option value="inactive">Inactive</option>
@@ -75,7 +80,9 @@ interface Resident {
 
               <div>
                 <label class="block text-sm font-medium text-secondary mb-2">Lease Type</label>
-                <select class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+                <select
+                  class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+                >
                   <option value="">All Types</option>
                   <option value="owner">Owner</option>
                   <option value="renter">Renter</option>
@@ -84,7 +91,9 @@ interface Resident {
 
               <div>
                 <label class="block text-sm font-medium text-secondary mb-2">Sort By</label>
-                <select class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+                <select
+                  class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+                >
                   <option value="name">Name (A-Z)</option>
                   <option value="unit">Unit Number</option>
                   <option value="moveInDate">Move-in Date</option>
@@ -95,7 +104,10 @@ interface Resident {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div *ngFor="let resident of residents" class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div
+            *ngFor="let resident of residents"
+            class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow"
+          >
             <div class="flex items-start justify-between mb-4">
               <div>
                 <h3 class="text-lg font-semibold text-secondary">{{ resident.name }}</h3>
@@ -109,11 +121,15 @@ interface Resident {
             <div class="space-y-2 mb-4 pb-4 border-b border-gray-200">
               <div class="flex items-center gap-2 text-sm text-gray-600">
                 <span>📧</span>
-                <a href="mailto:{{ resident.email }}" class="text-primary hover:text-primary/80">{{ resident.email }}</a>
+                <a href="mailto:{{ resident.email }}" class="text-primary hover:text-primary/80">{{
+                  resident.email
+                }}</a>
               </div>
               <div class="flex items-center gap-2 text-sm text-gray-600">
                 <span>📱</span>
-                <a href="tel:{{ resident.phone }}" class="text-primary hover:text-primary/80">{{ resident.phone }}</a>
+                <a href="tel:{{ resident.phone }}" class="text-primary hover:text-primary/80">{{
+                  resident.phone
+                }}</a>
               </div>
               <div class="text-sm text-gray-600">
                 <span>📅</span> Moved in: {{ resident.moveInDate }}
@@ -124,10 +140,14 @@ interface Resident {
             </div>
 
             <div class="flex gap-2">
-              <button class="flex-1 px-3 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium">
+              <button
+                class="flex-1 px-3 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
+              >
                 View
               </button>
-              <button class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium">
+              <button
+                class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
+              >
                 Edit
               </button>
             </div>
@@ -236,15 +256,15 @@ export class ResidentsListPage {
   ];
 
   getActiveCount(): number {
-    return this.residents.filter(r => r.status === 'active').length;
+    return this.residents.filter((r) => r.status === 'active').length;
   }
 
   getPendingCount(): number {
-    return this.residents.filter(r => r.status === 'pending').length;
+    return this.residents.filter((r) => r.status === 'pending').length;
   }
 
   getInactiveCount(): number {
-    return this.residents.filter(r => r.status === 'inactive').length;
+    return this.residents.filter((r) => r.status === 'inactive').length;
   }
 
   getStatusVariant(status: string): any {

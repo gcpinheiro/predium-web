@@ -1,12 +1,31 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from '../../../../shared/components/index';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
+import {
+  CardComponent,
+  ButtonComponent,
+  InputComponent,
+  SelectComponent,
+} from '../../../../shared/components/index';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, CardComponent, ButtonComponent, InputComponent, SelectComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CardComponent,
+    ButtonComponent,
+    InputComponent,
+    SelectComponent,
+  ],
   template: `
     <div class="space-y-8">
       <section>
@@ -18,25 +37,45 @@ import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from 
         <div class="flex gap-4 border-b border-gray-200 mb-6">
           <button
             (click)="activeTab.set('general')"
-            [class]="'px-4 py-3 font-medium border-b-2 transition-colors ' + (activeTab() === 'general' ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-secondary')"
+            [class]="
+              'px-4 py-3 font-medium border-b-2 transition-colors ' +
+              (activeTab() === 'general'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-gray-600 hover:text-secondary')
+            "
           >
             General Settings
           </button>
           <button
             (click)="activeTab.set('appearance')"
-            [class]="'px-4 py-3 font-medium border-b-2 transition-colors ' + (activeTab() === 'appearance' ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-secondary')"
+            [class]="
+              'px-4 py-3 font-medium border-b-2 transition-colors ' +
+              (activeTab() === 'appearance'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-gray-600 hover:text-secondary')
+            "
           >
             Appearance
           </button>
           <button
             (click)="activeTab.set('notifications')"
-            [class]="'px-4 py-3 font-medium border-b-2 transition-colors ' + (activeTab() === 'notifications' ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-secondary')"
+            [class]="
+              'px-4 py-3 font-medium border-b-2 transition-colors ' +
+              (activeTab() === 'notifications'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-gray-600 hover:text-secondary')
+            "
           >
             Notifications
           </button>
           <button
             (click)="activeTab.set('security')"
-            [class]="'px-4 py-3 font-medium border-b-2 transition-colors ' + (activeTab() === 'security' ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-secondary')"
+            [class]="
+              'px-4 py-3 font-medium border-b-2 transition-colors ' +
+              (activeTab() === 'security'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-gray-600 hover:text-secondary')
+            "
           >
             Security
           </button>
@@ -98,19 +137,34 @@ import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from 
                 <div class="flex gap-4">
                   <button
                     (click)="currentTheme.set('light')"
-                    [class]="'px-6 py-3 rounded-lg border-2 transition-colors ' + (currentTheme() === 'light' ? 'border-primary bg-blue-50' : 'border-gray-200 hover:border-gray-300')"
+                    [class]="
+                      'px-6 py-3 rounded-lg border-2 transition-colors ' +
+                      (currentTheme() === 'light'
+                        ? 'border-primary bg-blue-50'
+                        : 'border-gray-200 hover:border-gray-300')
+                    "
                   >
                     ☀️ Light
                   </button>
                   <button
                     (click)="currentTheme.set('dark')"
-                    [class]="'px-6 py-3 rounded-lg border-2 transition-colors ' + (currentTheme() === 'dark' ? 'border-primary bg-blue-50' : 'border-gray-200 hover:border-gray-300')"
+                    [class]="
+                      'px-6 py-3 rounded-lg border-2 transition-colors ' +
+                      (currentTheme() === 'dark'
+                        ? 'border-primary bg-blue-50'
+                        : 'border-gray-200 hover:border-gray-300')
+                    "
                   >
                     🌙 Dark
                   </button>
                   <button
                     (click)="currentTheme.set('auto')"
-                    [class]="'px-6 py-3 rounded-lg border-2 transition-colors ' + (currentTheme() === 'auto' ? 'border-primary bg-blue-50' : 'border-gray-200 hover:border-gray-300')"
+                    [class]="
+                      'px-6 py-3 rounded-lg border-2 transition-colors ' +
+                      (currentTheme() === 'auto'
+                        ? 'border-primary bg-blue-50'
+                        : 'border-gray-200 hover:border-gray-300')
+                    "
                   >
                     🔄 Auto
                   </button>
@@ -124,7 +178,12 @@ import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from 
                     *ngFor="let color of colorOptions"
                     (click)="currentColor.set(color.value)"
                     [style.backgroundColor]="color.bg"
-                    [class]="'w-10 h-10 rounded-full border-2 transition-transform ' + (currentColor() === color.value ? 'border-gray-900 ring-2 ring-gray-400' : 'border-gray-300')"
+                    [class]="
+                      'w-10 h-10 rounded-full border-2 transition-transform ' +
+                      (currentColor() === color.value
+                        ? 'border-gray-900 ring-2 ring-gray-400'
+                        : 'border-gray-300')
+                    "
                     [title]="color.label"
                   />
                 </div>
@@ -134,7 +193,9 @@ import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from 
 
           <app-card title="Logo & Branding" description="Upload your organization logo">
             <div class="space-y-4">
-              <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-gray-400 transition-colors cursor-pointer">
+              <div
+                class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-gray-400 transition-colors cursor-pointer"
+              >
                 <div class="text-4xl mb-2">🖼️</div>
                 <p class="text-gray-600 font-medium">Drag your logo here or click to upload</p>
                 <p class="text-sm text-gray-500 mt-1">PNG, JPG or SVG (Max 2 MB)</p>
@@ -152,7 +213,10 @@ import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from 
         <div *ngIf="activeTab() === 'notifications'" class="space-y-6">
           <app-card title="Email Notifications" description="Control what emails you receive">
             <div class="space-y-4">
-              <div *ngFor="let notif of emailNotifications" class="flex items-center justify-between pb-4 border-b border-gray-200 last:border-0 last:pb-0">
+              <div
+                *ngFor="let notif of emailNotifications"
+                class="flex items-center justify-between pb-4 border-b border-gray-200 last:border-0 last:pb-0"
+              >
                 <div>
                   <p class="font-medium text-secondary">{{ notif.label }}</p>
                   <p class="text-sm text-gray-600">{{ notif.description }}</p>
@@ -210,7 +274,10 @@ import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from 
 
           <app-card title="Two-Factor Authentication" description="Add an extra layer of security">
             <div class="space-y-4">
-              <p class="text-sm text-gray-600">Two-factor authentication is not currently enabled. Enable it to add extra security to your account.</p>
+              <p class="text-sm text-gray-600">
+                Two-factor authentication is not currently enabled. Enable it to add extra security
+                to your account.
+              </p>
               <app-button variant="primary" size="md">Enable 2FA</app-button>
             </div>
           </app-card>
@@ -222,7 +289,9 @@ import { CardComponent, ButtonComponent, InputComponent, SelectComponent } from 
                   <p class="font-medium text-secondary">Current Session</p>
                   <p class="text-sm text-gray-600">Last active: 2 minutes ago</p>
                 </div>
-                <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">ACTIVE</span>
+                <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded"
+                  >ACTIVE</span
+                >
               </div>
               <app-button variant="ghost" size="md">Sign Out All Other Sessions</app-button>
             </div>
@@ -257,12 +326,42 @@ export class SettingsPage {
   ];
 
   emailNotifications = signal([
-    { label: 'Payment Reminders', description: 'Get reminded about due payments', enabled: true, id: 'payment' },
-    { label: 'Maintenance Updates', description: 'Receive updates on maintenance requests', enabled: true, id: 'maintenance' },
-    { label: 'New Residents', description: 'Notification when new residents join', enabled: false, id: 'residents' },
-    { label: 'Notices Posted', description: 'Get notified of new announcements', enabled: true, id: 'notices' },
-    { label: 'Reserved Spaces', description: 'Confirmation of space reservations', enabled: true, id: 'reservations' },
-    { label: 'Finance Reports', description: 'Monthly financial summaries', enabled: false, id: 'reports' },
+    {
+      label: 'Payment Reminders',
+      description: 'Get reminded about due payments',
+      enabled: true,
+      id: 'payment',
+    },
+    {
+      label: 'Maintenance Updates',
+      description: 'Receive updates on maintenance requests',
+      enabled: true,
+      id: 'maintenance',
+    },
+    {
+      label: 'New Residents',
+      description: 'Notification when new residents join',
+      enabled: false,
+      id: 'residents',
+    },
+    {
+      label: 'Notices Posted',
+      description: 'Get notified of new announcements',
+      enabled: true,
+      id: 'notices',
+    },
+    {
+      label: 'Reserved Spaces',
+      description: 'Confirmation of space reservations',
+      enabled: true,
+      id: 'reservations',
+    },
+    {
+      label: 'Finance Reports',
+      description: 'Monthly financial summaries',
+      enabled: false,
+      id: 'reports',
+    },
   ]);
 
   frequencyOptions = [

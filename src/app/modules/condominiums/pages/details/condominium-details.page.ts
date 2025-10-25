@@ -1,7 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CardComponent, TableComponent, TableColumn, BadgeComponent } from '../../../../shared/components/index';
+import {
+  CardComponent,
+  TableComponent,
+  TableColumn,
+  BadgeComponent,
+} from '../../../../shared/components/index';
 
 interface Unit {
   number: string;
@@ -36,7 +41,10 @@ interface Document {
     <div class="space-y-8">
       <section class="flex items-center justify-between">
         <div>
-          <a routerLink="/condominiums" class="text-primary hover:text-primary/80 text-sm font-medium mb-2 inline-block">
+          <a
+            routerLink="/condominiums"
+            class="text-primary hover:text-primary/80 text-sm font-medium mb-2 inline-block"
+          >
             ← Back to Condominiums
           </a>
           <h1 class="text-3xl font-bold text-secondary">Central Plaza Towers</h1>
@@ -78,19 +86,34 @@ interface Document {
         <div class="flex gap-4 border-b border-gray-200 mb-6">
           <button
             (click)="activeTab.set('units')"
-            [class]="'px-4 py-3 font-medium border-b-2 transition-colors ' + (activeTab() === 'units' ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-secondary')"
+            [class]="
+              'px-4 py-3 font-medium border-b-2 transition-colors ' +
+              (activeTab() === 'units'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-gray-600 hover:text-secondary')
+            "
           >
             Units ({{ units.length }})
           </button>
           <button
             (click)="activeTab.set('residents')"
-            [class]="'px-4 py-3 font-medium border-b-2 transition-colors ' + (activeTab() === 'residents' ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-secondary')"
+            [class]="
+              'px-4 py-3 font-medium border-b-2 transition-colors ' +
+              (activeTab() === 'residents'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-gray-600 hover:text-secondary')
+            "
           >
             Residents ({{ residents.length }})
           </button>
           <button
             (click)="activeTab.set('documents')"
-            [class]="'px-4 py-3 font-medium border-b-2 transition-colors ' + (activeTab() === 'documents' ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-secondary')"
+            [class]="
+              'px-4 py-3 font-medium border-b-2 transition-colors ' +
+              (activeTab() === 'documents'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-gray-600 hover:text-secondary')
+            "
           >
             Documents ({{ documents.length }})
           </button>
@@ -101,24 +124,36 @@ interface Document {
             <table class="w-full">
               <thead>
                 <tr class="bg-gray-50 border-b border-gray-200">
-                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Unit Number</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">
+                    Unit Number
+                  </th>
                   <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Type</th>
                   <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Status</th>
                   <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Resident</th>
-                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Monthly Fee</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">
+                    Monthly Fee
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let unit of units" class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+                <tr
+                  *ngFor="let unit of units"
+                  class="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+                >
                   <td class="px-6 py-3 text-sm text-gray-700 font-medium">{{ unit.number }}</td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ unit.type }}</td>
                   <td class="px-6 py-3 text-sm">
-                    <app-badge [variant]="unit.status === 'occupied' ? 'success' : 'warning'" size="sm">
+                    <app-badge
+                      [variant]="unit.status === 'occupied' ? 'success' : 'warning'"
+                      size="sm"
+                    >
                       {{ unit.status | uppercase }}
                     </app-badge>
                   </td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ unit.resident || '-' }}</td>
-                  <td class="px-6 py-3 text-sm font-semibold text-secondary">\${{ unit.monthlyFee }}</td>
+                  <td class="px-6 py-3 text-sm font-semibold text-secondary">
+                    \${{ unit.monthlyFee }}
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -138,13 +173,19 @@ interface Document {
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let resident of residents" class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+                <tr
+                  *ngFor="let resident of residents"
+                  class="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+                >
                   <td class="px-6 py-3 text-sm text-gray-700 font-medium">{{ resident.name }}</td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ resident.unit }}</td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ resident.email }}</td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ resident.phone }}</td>
                   <td class="px-6 py-3 text-sm">
-                    <app-badge [variant]="resident.status === 'active' ? 'success' : 'secondary'" size="sm">
+                    <app-badge
+                      [variant]="resident.status === 'active' ? 'success' : 'secondary'"
+                      size="sm"
+                    >
                       {{ resident.status | uppercase }}
                     </app-badge>
                   </td>
@@ -156,7 +197,9 @@ interface Document {
 
         <div *ngIf="activeTab() === 'documents'" class="space-y-4">
           <div class="flex justify-end mb-4">
-            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium text-sm">
+            <button
+              class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium text-sm"
+            >
               Upload Document
             </button>
           </div>
@@ -165,15 +208,22 @@ interface Document {
             <table class="w-full">
               <thead>
                 <tr class="bg-gray-50 border-b border-gray-200">
-                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Document Name</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">
+                    Document Name
+                  </th>
                   <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Type</th>
-                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Upload Date</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">
+                    Upload Date
+                  </th>
                   <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Size</th>
                   <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Action</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let doc of documents" class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+                <tr
+                  *ngFor="let doc of documents"
+                  class="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+                >
                   <td class="px-6 py-3 text-sm text-gray-700 font-medium">📄 {{ doc.name }}</td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ doc.type }}</td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ doc.uploadDate }}</td>
@@ -194,23 +244,81 @@ export class CondominiumDetailsPage {
   activeTab = signal<'units' | 'residents' | 'documents'>('units');
 
   units: Unit[] = [
-    { number: '101', type: '1 Bed / 1 Bath', status: 'occupied', resident: 'John Smith', monthlyFee: 1200 },
-    { number: '102', type: '2 Bed / 2 Bath', status: 'occupied', resident: 'Sarah Johnson', monthlyFee: 1800 },
+    {
+      number: '101',
+      type: '1 Bed / 1 Bath',
+      status: 'occupied',
+      resident: 'John Smith',
+      monthlyFee: 1200,
+    },
+    {
+      number: '102',
+      type: '2 Bed / 2 Bath',
+      status: 'occupied',
+      resident: 'Sarah Johnson',
+      monthlyFee: 1800,
+    },
     { number: '103', type: '1 Bed / 1 Bath', status: 'vacant', monthlyFee: 1200 },
-    { number: '201', type: '2 Bed / 2 Bath', status: 'occupied', resident: 'Mike Davis', monthlyFee: 1800 },
-    { number: '202', type: '3 Bed / 2 Bath', status: 'occupied', resident: 'Emily Brown', monthlyFee: 2400 },
+    {
+      number: '201',
+      type: '2 Bed / 2 Bath',
+      status: 'occupied',
+      resident: 'Mike Davis',
+      monthlyFee: 1800,
+    },
+    {
+      number: '202',
+      type: '3 Bed / 2 Bath',
+      status: 'occupied',
+      resident: 'Emily Brown',
+      monthlyFee: 2400,
+    },
   ];
 
   residents: Resident[] = [
-    { id: 1, name: 'John Smith', unit: '101', email: 'john@example.com', phone: '555-0101', status: 'active' },
-    { id: 2, name: 'Sarah Johnson', unit: '102', email: 'sarah@example.com', phone: '555-0102', status: 'active' },
-    { id: 3, name: 'Mike Davis', unit: '201', email: 'mike@example.com', phone: '555-0201', status: 'active' },
-    { id: 4, name: 'Emily Brown', unit: '202', email: 'emily@example.com', phone: '555-0202', status: 'active' },
+    {
+      id: 1,
+      name: 'John Smith',
+      unit: '101',
+      email: 'john@example.com',
+      phone: '555-0101',
+      status: 'active',
+    },
+    {
+      id: 2,
+      name: 'Sarah Johnson',
+      unit: '102',
+      email: 'sarah@example.com',
+      phone: '555-0102',
+      status: 'active',
+    },
+    {
+      id: 3,
+      name: 'Mike Davis',
+      unit: '201',
+      email: 'mike@example.com',
+      phone: '555-0201',
+      status: 'active',
+    },
+    {
+      id: 4,
+      name: 'Emily Brown',
+      unit: '202',
+      email: 'emily@example.com',
+      phone: '555-0202',
+      status: 'active',
+    },
   ];
 
   documents: Document[] = [
     { id: 1, name: 'Building Regulations', type: 'PDF', uploadDate: '2024-01-15', size: '2.5 MB' },
-    { id: 2, name: 'Fire Safety Certificate', type: 'PDF', uploadDate: '2024-02-01', size: '1.8 MB' },
+    {
+      id: 2,
+      name: 'Fire Safety Certificate',
+      type: 'PDF',
+      uploadDate: '2024-02-01',
+      size: '1.8 MB',
+    },
     { id: 3, name: 'Insurance Policy', type: 'PDF', uploadDate: '2024-03-10', size: '3.2 MB' },
     { id: 4, name: 'Annual Audit Report', type: 'PDF', uploadDate: '2024-04-05', size: '4.1 MB' },
   ];

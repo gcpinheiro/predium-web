@@ -4,8 +4,6 @@ import { ResidentsListPage } from './pages/list/residents-list.page';
 export const residentsRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: ResidentsListPage },
-    ],
+    children: [{ path: '', component: ResidentsListPage }],
   },
 ];

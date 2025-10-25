@@ -4,8 +4,6 @@ import { ReservationsPage } from './pages/reservations/reservations.page';
 export const reservationsRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: ReservationsPage },
-    ],
+    children: [{ path: '', component: ReservationsPage }],
   },
 ];

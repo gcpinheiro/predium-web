@@ -1,6 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent, ChartComponent, ChartData, BadgeComponent, ButtonComponent, InputComponent } from '../../../../shared/components/index';
+import {
+  CardComponent,
+  ChartComponent,
+  ChartData,
+  BadgeComponent,
+  ButtonComponent,
+  InputComponent,
+} from '../../../../shared/components/index';
 
 interface Payment {
   id: number;
@@ -14,7 +21,14 @@ interface Payment {
 @Component({
   selector: 'app-finance-overview',
   standalone: true,
-  imports: [CommonModule, CardComponent, ChartComponent, BadgeComponent, ButtonComponent, InputComponent],
+  imports: [
+    CommonModule,
+    CardComponent,
+    ChartComponent,
+    BadgeComponent,
+    ButtonComponent,
+    InputComponent,
+  ],
   template: `
     <div class="space-y-8">
       <section class="flex items-center justify-between">
@@ -57,18 +71,14 @@ interface Payment {
       <section class="space-y-6">
         <div class="flex items-center justify-between">
           <h2 class="text-2xl font-bold text-secondary">Pending Payments</h2>
-          <app-button variant="primary" size="md">
-            Send Reminder
-          </app-button>
+          <app-button variant="primary" size="md"> Send Reminder </app-button>
         </div>
 
         <div class="flex gap-4 flex-col md:flex-row">
-          <app-input
-            type="text"
-            placeholder="Search payments..."
-            class="flex-1"
-          />
-          <select class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+          <app-input type="text" placeholder="Search payments..." class="flex-1" />
+          <select
+            class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+          >
             <option value="">All Status</option>
             <option value="paid">Paid</option>
             <option value="pending">Pending</option>
@@ -89,10 +99,15 @@ interface Payment {
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let payment of payments" class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+              <tr
+                *ngFor="let payment of payments"
+                class="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+              >
                 <td class="px-6 py-3 text-sm text-gray-700 font-medium">{{ payment.unit }}</td>
                 <td class="px-6 py-3 text-sm text-gray-700">{{ payment.resident }}</td>
-                <td class="px-6 py-3 text-sm font-semibold text-secondary">\${{ payment.amount }}</td>
+                <td class="px-6 py-3 text-sm font-semibold text-secondary">
+                  \${{ payment.amount }}
+                </td>
                 <td class="px-6 py-3 text-sm text-gray-700">{{ payment.dueDate }}</td>
                 <td class="px-6 py-3 text-sm">
                   <app-badge [variant]="getPaymentVariant(payment.status)" size="sm">
@@ -181,11 +196,46 @@ export class FinanceOverviewPage {
   ];
 
   payments: Payment[] = [
-    { id: 1, unit: 'Unit 101', resident: 'John Smith', amount: 1200, dueDate: '2024-12-05', status: 'pending' },
-    { id: 2, unit: 'Unit 205', resident: 'Sarah Johnson', amount: 1800, dueDate: '2024-11-28', status: 'overdue' },
-    { id: 3, unit: 'Unit 312', resident: 'Mike Davis', amount: 1500, dueDate: '2024-12-10', status: 'pending' },
-    { id: 4, unit: 'Unit 107', resident: 'Emily Brown', amount: 2400, dueDate: '2024-11-15', status: 'overdue' },
-    { id: 5, unit: 'Unit 220', resident: 'John Wilson', amount: 1200, dueDate: '2024-12-01', status: 'paid' },
+    {
+      id: 1,
+      unit: 'Unit 101',
+      resident: 'John Smith',
+      amount: 1200,
+      dueDate: '2024-12-05',
+      status: 'pending',
+    },
+    {
+      id: 2,
+      unit: 'Unit 205',
+      resident: 'Sarah Johnson',
+      amount: 1800,
+      dueDate: '2024-11-28',
+      status: 'overdue',
+    },
+    {
+      id: 3,
+      unit: 'Unit 312',
+      resident: 'Mike Davis',
+      amount: 1500,
+      dueDate: '2024-12-10',
+      status: 'pending',
+    },
+    {
+      id: 4,
+      unit: 'Unit 107',
+      resident: 'Emily Brown',
+      amount: 2400,
+      dueDate: '2024-11-15',
+      status: 'overdue',
+    },
+    {
+      id: 5,
+      unit: 'Unit 220',
+      resident: 'John Wilson',
+      amount: 1200,
+      dueDate: '2024-12-01',
+      status: 'paid',
+    },
   ];
 
   getPaymentVariant(status: string): any {

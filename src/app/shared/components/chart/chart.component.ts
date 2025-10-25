@@ -18,7 +18,7 @@ export interface ChartData {
       <div class="flex items-end gap-4 h-48">
         <div *ngFor="let item of data" class="flex flex-col items-center flex-1">
           <div
-            [style.height]="(item.value / maxValue * 160) + 'px'"
+            [style.height]="(item.value / maxValue) * 160 + 'px'"
             [style.backgroundColor]="item.color || '#0066cc'"
             class="w-full rounded-t transition-all hover:opacity-80"
             [title]="item.label + ': ' + item.value"
@@ -36,6 +36,6 @@ export class ChartComponent {
 
   get maxValue(): number {
     if (this.data.length === 0) return 100;
-    return Math.max(...this.data.map(d => d.value));
+    return Math.max(...this.data.map((d) => d.value));
   }
 }

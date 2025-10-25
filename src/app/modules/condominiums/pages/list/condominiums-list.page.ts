@@ -1,7 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { CardComponent, BadgeComponent, ButtonComponent, InputComponent } from '../../../../shared/components/index';
+import {
+  CardComponent,
+  BadgeComponent,
+  ButtonComponent,
+  InputComponent,
+} from '../../../../shared/components/index';
 
 interface Condominium {
   id: number;
@@ -16,7 +21,14 @@ interface Condominium {
 @Component({
   selector: 'app-condominiums-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, CardComponent, BadgeComponent, ButtonComponent, InputComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    CardComponent,
+    BadgeComponent,
+    ButtonComponent,
+    InputComponent,
+  ],
   template: `
     <div class="space-y-8">
       <section class="flex items-center justify-between">
@@ -24,18 +36,14 @@ interface Condominium {
           <h1 class="text-3xl font-bold text-secondary">Condominiums</h1>
           <p class="text-gray-600 mt-1">Manage your properties and units</p>
         </div>
-        <app-button variant="primary" size="lg">
-          Add New Condominium
-        </app-button>
+        <app-button variant="primary" size="lg"> Add New Condominium </app-button>
       </section>
 
       <section class="flex gap-4 flex-col md:flex-row">
-        <app-input
-          type="text"
-          placeholder="Search condominiums..."
-          class="flex-1"
-        />
-        <select class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+        <app-input type="text" placeholder="Search condominiums..." class="flex-1" />
+        <select
+          class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+        >
           <option value="">All Status</option>
           <option value="active">Active</option>
           <option value="maintenance">Maintenance</option>
@@ -44,8 +52,13 @@ interface Condominium {
       </section>
 
       <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div *ngFor="let condo of condominiums" class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-          <div class="h-48 bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-5xl">
+        <div
+          *ngFor="let condo of condominiums"
+          class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+        >
+          <div
+            class="h-48 bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-5xl"
+          >
             🏢
           </div>
 

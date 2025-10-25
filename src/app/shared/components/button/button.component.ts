@@ -9,12 +9,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <button
-      [type]="type"
-      [disabled]="disabled"
-      [class]="getButtonClasses()"
-      (click)="onClick()"
-    >
+    <button [type]="type" [disabled]="disabled" [class]="getButtonClasses()" (click)="onClick()">
       <ng-content />
     </button>
   `,
@@ -37,8 +32,7 @@ export class ButtonComponent {
         'bg-secondary text-white hover:bg-secondary/90 focus:ring-secondary disabled:bg-gray-300 disabled:text-gray-500',
       outline:
         'border-2 border-primary text-primary hover:bg-primary/5 focus:ring-primary disabled:border-gray-300 disabled:text-gray-300',
-      ghost:
-        'text-secondary hover:bg-gray-100 focus:ring-secondary disabled:text-gray-300',
+      ghost: 'text-secondary hover:bg-gray-100 focus:ring-secondary disabled:text-gray-300',
     };
 
     const sizeClasses = {

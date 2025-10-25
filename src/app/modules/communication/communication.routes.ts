@@ -4,8 +4,6 @@ import { CommunicationNoticesPage } from './pages/notices/communication-notices.
 export const communicationRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: CommunicationNoticesPage },
-    ],
+    children: [{ path: '', component: CommunicationNoticesPage }],
   },
 ];

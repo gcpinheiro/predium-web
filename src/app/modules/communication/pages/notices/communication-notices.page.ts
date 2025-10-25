@@ -1,7 +1,21 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CardComponent, BadgeComponent, ButtonComponent, InputComponent, ModalComponent, SelectComponent, TextareaComponent } from '../../../../shared/components/index';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
+import {
+  CardComponent,
+  BadgeComponent,
+  ButtonComponent,
+  InputComponent,
+  ModalComponent,
+  SelectComponent,
+  TextareaComponent,
+} from '../../../../shared/components/index';
 
 interface Notice {
   id: number;
@@ -17,7 +31,18 @@ interface Notice {
 @Component({
   selector: 'app-communication-notices',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, CardComponent, BadgeComponent, ButtonComponent, InputComponent, ModalComponent, SelectComponent, TextareaComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CardComponent,
+    BadgeComponent,
+    ButtonComponent,
+    InputComponent,
+    ModalComponent,
+    SelectComponent,
+    TextareaComponent,
+  ],
   template: `
     <div class="space-y-8">
       <section class="flex items-center justify-between">
@@ -25,13 +50,7 @@ interface Notice {
           <h1 class="text-3xl font-bold text-secondary">Communication</h1>
           <p class="text-gray-600 mt-1">Manage notices and announcements</p>
         </div>
-        <app-button
-          variant="primary"
-          size="lg"
-          (click)="openPostModal()"
-        >
-          Post Notice
-        </app-button>
+        <app-button variant="primary" size="lg" (click)="openPostModal()"> Post Notice </app-button>
       </section>
 
       <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -53,12 +72,10 @@ interface Notice {
 
       <section class="space-y-6">
         <div class="flex gap-4 flex-col md:flex-row">
-          <app-input
-            type="text"
-            placeholder="Search notices..."
-            class="flex-1"
-          />
-          <select class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+          <app-input type="text" placeholder="Search notices..." class="flex-1" />
+          <select
+            class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+          >
             <option value="">All Categories</option>
             <option value="maintenance">Maintenance</option>
             <option value="event">Event</option>
@@ -69,23 +86,20 @@ interface Notice {
         </div>
 
         <div class="space-y-4">
-          <div *ngFor="let notice of notices" class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div
+            *ngFor="let notice of notices"
+            class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow"
+          >
             <div class="flex items-start justify-between mb-3">
               <div class="flex-1">
                 <h3 class="text-lg font-semibold text-secondary">{{ notice.title }}</h3>
-                <p class="text-sm text-gray-600 mt-1">
-                  By {{ notice.author }} • {{ notice.date }}
-                </p>
+                <p class="text-sm text-gray-600 mt-1">By {{ notice.author }} • {{ notice.date }}</p>
               </div>
               <div class="flex gap-2">
                 <app-badge [variant]="getCategoryVariant(notice.category)" size="sm">
                   {{ notice.category | titlecase }}
                 </app-badge>
-                <app-badge
-                  *ngIf="notice.priority === 'high'"
-                  variant="danger"
-                  size="sm"
-                >
+                <app-badge *ngIf="notice.priority === 'high'" variant="danger" size="sm">
                   URGENT
                 </app-badge>
               </div>
@@ -153,7 +167,9 @@ interface Notice {
             [options]="priorities"
           />
 
-          <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-gray-400 transition-colors">
+          <div
+            class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-gray-400 transition-colors"
+          >
             <p class="text-gray-600">📎 Drag files here or click to upload</p>
             <p class="text-xs text-gray-500 mt-1">Max 5 MB per file</p>
           </div>
@@ -183,7 +199,8 @@ export class CommunicationNoticesPage {
     {
       id: 1,
       title: 'Building Maintenance Scheduled',
-      content: 'Exterior building maintenance will be conducted on December 10-12, 2024. Please expect some noise and temporary water shutoffs.',
+      content:
+        'Exterior building maintenance will be conducted on December 10-12, 2024. Please expect some noise and temporary water shutoffs.',
       category: 'maintenance',
       author: 'Management Office',
       date: '2024-12-01',
@@ -193,7 +210,8 @@ export class CommunicationNoticesPage {
     {
       id: 2,
       title: 'Holiday Party - You Are Invited!',
-      content: 'Join us for our annual holiday celebration on December 15th at the community center. Light refreshments and festive music. RSVP by Dec 12.',
+      content:
+        'Join us for our annual holiday celebration on December 15th at the community center. Light refreshments and festive music. RSVP by Dec 12.',
       category: 'event',
       author: 'Social Committee',
       date: '2024-11-28',
@@ -202,7 +220,8 @@ export class CommunicationNoticesPage {
     {
       id: 3,
       title: 'Water Shutoff - Emergency Repairs',
-      content: 'URGENT: Water will be shut off tomorrow morning from 6 AM - 12 PM for emergency pipe repairs in Unit 201. All residents are advised to fill water containers.',
+      content:
+        'URGENT: Water will be shut off tomorrow morning from 6 AM - 12 PM for emergency pipe repairs in Unit 201. All residents are advised to fill water containers.',
       category: 'maintenance',
       author: 'Emergency Response',
       date: '2024-12-03',
@@ -211,7 +230,8 @@ export class CommunicationNoticesPage {
     {
       id: 4,
       title: 'Monthly Maintenance Fee Payment Due',
-      content: 'Your monthly maintenance fee of $315 is due by December 5th. Please pay through the resident portal or mail a check to the management office.',
+      content:
+        'Your monthly maintenance fee of $315 is due by December 5th. Please pay through the resident portal or mail a check to the management office.',
       category: 'payment',
       author: 'Finance Department',
       date: '2024-11-25',
@@ -220,7 +240,8 @@ export class CommunicationNoticesPage {
     {
       id: 5,
       title: 'Security Upgrade - New Gate System',
-      content: 'We have installed a new access gate system. All residents will receive new key cards by December 5th. Please visit the management office for your card.',
+      content:
+        'We have installed a new access gate system. All residents will receive new key cards by December 5th. Please visit the management office for your card.',
       category: 'security',
       author: 'Security Team',
       date: '2024-11-20',
@@ -255,7 +276,7 @@ export class CommunicationNoticesPage {
   }
 
   getHighPriorityCount(): number {
-    return this.notices.filter(n => n.priority === 'high').length;
+    return this.notices.filter((n) => n.priority === 'high').length;
   }
 
   getCategoryVariant(category: string): any {

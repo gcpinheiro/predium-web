@@ -1,7 +1,21 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CardComponent, BadgeComponent, ButtonComponent, InputComponent, ModalComponent, SelectComponent, TextareaComponent } from '../../../../shared/components/index';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
+import {
+  CardComponent,
+  BadgeComponent,
+  ButtonComponent,
+  InputComponent,
+  ModalComponent,
+  SelectComponent,
+  TextareaComponent,
+} from '../../../../shared/components/index';
 
 interface MaintenanceOrder {
   id: number;
@@ -19,7 +33,18 @@ interface MaintenanceOrder {
 @Component({
   selector: 'app-maintenance-orders',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, CardComponent, BadgeComponent, ButtonComponent, InputComponent, ModalComponent, SelectComponent, TextareaComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CardComponent,
+    BadgeComponent,
+    ButtonComponent,
+    InputComponent,
+    ModalComponent,
+    SelectComponent,
+    TextareaComponent,
+  ],
   template: `
     <div class="space-y-8">
       <section class="flex items-center justify-between">
@@ -27,11 +52,7 @@ interface MaintenanceOrder {
           <h1 class="text-3xl font-bold text-secondary">Maintenance</h1>
           <p class="text-gray-600 mt-1">Manage maintenance requests and schedules</p>
         </div>
-        <app-button
-          variant="primary"
-          size="lg"
-          (click)="openScheduleModal()"
-        >
+        <app-button variant="primary" size="lg" (click)="openScheduleModal()">
           Schedule Maintenance
         </app-button>
       </section>
@@ -60,18 +81,18 @@ interface MaintenanceOrder {
 
       <section class="space-y-6">
         <div class="flex gap-4 flex-col md:flex-row">
-          <app-input
-            type="text"
-            placeholder="Search orders..."
-            class="flex-1"
-          />
-          <select class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+          <app-input type="text" placeholder="Search orders..." class="flex-1" />
+          <select
+            class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+          >
             <option value="">All Status</option>
             <option value="pending">Pending</option>
             <option value="in-progress">In Progress</option>
             <option value="completed">Completed</option>
           </select>
-          <select class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+          <select
+            class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+          >
             <option value="">All Priority</option>
             <option value="low">Low</option>
             <option value="medium">Medium</option>
@@ -85,7 +106,9 @@ interface MaintenanceOrder {
               <tr class="bg-gray-50 border-b border-gray-200">
                 <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Unit</th>
                 <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Category</th>
-                <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Description</th>
+                <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">
+                  Description
+                </th>
                 <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Priority</th>
                 <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Status</th>
                 <th class="px-6 py-3 text-left text-sm font-semibold text-secondary">Provider</th>
@@ -94,7 +117,10 @@ interface MaintenanceOrder {
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let order of orders" class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+              <tr
+                *ngFor="let order of orders"
+                class="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+              >
                 <td class="px-6 py-3 text-sm text-gray-700 font-medium">{{ order.unit }}</td>
                 <td class="px-6 py-3 text-sm text-gray-700">{{ order.category }}</td>
                 <td class="px-6 py-3 text-sm text-gray-700">{{ order.description }}</td>
@@ -109,9 +135,16 @@ interface MaintenanceOrder {
                   </app-badge>
                 </td>
                 <td class="px-6 py-3 text-sm text-gray-700">{{ order.provider || '-' }}</td>
-                <td class="px-6 py-3 text-sm font-semibold text-secondary">{{ order.cost ? '\$' + order.cost : '-' }}</td>
+                <td class="px-6 py-3 text-sm font-semibold text-secondary">
+                  {{ order.cost ? '$' + order.cost : '-' }}
+                </td>
                 <td class="px-6 py-3 text-sm">
-                  <button (click)="editOrder(order)" class="text-primary hover:text-primary/80 font-medium">Edit</button>
+                  <button
+                    (click)="editOrder(order)"
+                    class="text-primary hover:text-primary/80 font-medium"
+                  >
+                    Edit
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -159,12 +192,7 @@ interface MaintenanceOrder {
             required
           />
 
-          <app-input
-            formControlName="scheduledDate"
-            type="date"
-            label="Scheduled Date"
-            required
-          />
+          <app-input formControlName="scheduledDate" type="date" label="Scheduled Date" required />
 
           <app-input
             formControlName="provider"
@@ -289,11 +317,11 @@ export class MaintenanceOrdersPage {
   }
 
   getPendingCount(): number {
-    return this.orders.filter(o => o.status === 'pending').length;
+    return this.orders.filter((o) => o.status === 'pending').length;
   }
 
   getInProgressCount(): number {
-    return this.orders.filter(o => o.status === 'in-progress').length;
+    return this.orders.filter((o) => o.status === 'in-progress').length;
   }
 
   getTotalCost(): number {

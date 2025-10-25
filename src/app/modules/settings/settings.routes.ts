@@ -4,8 +4,6 @@ import { SettingsPage } from './pages/settings/settings.page';
 export const settingsRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: SettingsPage },
-    ],
+    children: [{ path: '', component: SettingsPage }],
   },
 ];

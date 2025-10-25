@@ -1,7 +1,20 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CardComponent, BadgeComponent, ButtonComponent, InputComponent, ModalComponent, SelectComponent } from '../../../../shared/components/index';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
+import {
+  CardComponent,
+  BadgeComponent,
+  ButtonComponent,
+  InputComponent,
+  ModalComponent,
+  SelectComponent,
+} from '../../../../shared/components/index';
 
 interface Reservation {
   id: number;
@@ -18,7 +31,17 @@ interface Reservation {
 @Component({
   selector: 'app-reservations',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, CardComponent, BadgeComponent, ButtonComponent, InputComponent, ModalComponent, SelectComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CardComponent,
+    BadgeComponent,
+    ButtonComponent,
+    InputComponent,
+    ModalComponent,
+    SelectComponent,
+  ],
   template: `
     <div class="space-y-8">
       <section class="flex items-center justify-between">
@@ -26,11 +49,7 @@ interface Reservation {
           <h1 class="text-3xl font-bold text-secondary">Reservations</h1>
           <p class="text-gray-600 mt-1">Book and manage shared spaces</p>
         </div>
-        <app-button
-          variant="primary"
-          size="lg"
-          (click)="openBookingModal()"
-        >
+        <app-button variant="primary" size="lg" (click)="openBookingModal()">
           New Reservation
         </app-button>
       </section>
@@ -61,13 +80,23 @@ interface Reservation {
         <div class="flex gap-4 mb-6">
           <button
             (click)="viewMode.set('calendar')"
-            [class]="'px-4 py-2 rounded-lg font-medium transition-colors ' + (viewMode() === 'calendar' ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200')"
+            [class]="
+              'px-4 py-2 rounded-lg font-medium transition-colors ' +
+              (viewMode() === 'calendar'
+                ? 'bg-primary text-white'
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200')
+            "
           >
             📅 Calendar
           </button>
           <button
             (click)="viewMode.set('list')"
-            [class]="'px-4 py-2 rounded-lg font-medium transition-colors ' + (viewMode() === 'list' ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200')"
+            [class]="
+              'px-4 py-2 rounded-lg font-medium transition-colors ' +
+              (viewMode() === 'list'
+                ? 'bg-primary text-white'
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200')
+            "
           >
             📋 List
           </button>
@@ -75,13 +104,22 @@ interface Reservation {
 
         <div *ngIf="viewMode() === 'calendar'" class="space-y-4">
           <div class="grid grid-cols-7 gap-2">
-            <div *ngFor="let day of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']" class="text-center font-semibold text-sm text-gray-600 py-2">
+            <div
+              *ngFor="let day of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']"
+              class="text-center font-semibold text-sm text-gray-600 py-2"
+            >
               {{ day }}
             </div>
-            <div *ngFor="let date of calendarDates" class="border border-gray-200 rounded p-2 min-h-24 hover:bg-gray-50 transition-colors cursor-pointer">
+            <div
+              *ngFor="let date of calendarDates"
+              class="border border-gray-200 rounded p-2 min-h-24 hover:bg-gray-50 transition-colors cursor-pointer"
+            >
               <p class="text-sm font-semibold text-secondary">{{ date }}</p>
               <div *ngIf="getReservationsForDate(date)" class="mt-2 space-y-1">
-                <div *ngFor="let res of getReservationsForDate(date)" class="text-xs bg-primary text-white px-2 py-1 rounded truncate">
+                <div
+                  *ngFor="let res of getReservationsForDate(date)"
+                  class="text-xs bg-primary text-white px-2 py-1 rounded truncate"
+                >
                   {{ res.space }}
                 </div>
               </div>
@@ -91,12 +129,10 @@ interface Reservation {
 
         <div *ngIf="viewMode() === 'list'" class="space-y-4">
           <div class="flex gap-4 flex-col md:flex-row">
-            <app-input
-              type="text"
-              placeholder="Search by space or resident..."
-              class="flex-1"
-            />
-            <select class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary">
+            <app-input type="text" placeholder="Search by space or resident..." class="flex-1" />
+            <select
+              class="px-4 py-2.5 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-primary"
+            >
               <option value="">All Spaces</option>
               <option *ngFor="let space of spaces" [value]="space">{{ space }}</option>
             </select>
@@ -116,11 +152,18 @@ interface Reservation {
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let reservation of reservations" class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
-                  <td class="px-6 py-3 text-sm text-gray-700 font-medium">{{ reservation.space }}</td>
+                <tr
+                  *ngFor="let reservation of reservations"
+                  class="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+                >
+                  <td class="px-6 py-3 text-sm text-gray-700 font-medium">
+                    {{ reservation.space }}
+                  </td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ reservation.resident }}</td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ reservation.date }}</td>
-                  <td class="px-6 py-3 text-sm text-gray-700">{{ reservation.startTime }} - {{ reservation.endTime }}</td>
+                  <td class="px-6 py-3 text-sm text-gray-700">
+                    {{ reservation.startTime }} - {{ reservation.endTime }}
+                  </td>
                   <td class="px-6 py-3 text-sm text-gray-700">{{ reservation.guests || '-' }}</td>
                   <td class="px-6 py-3 text-sm">
                     <app-badge [variant]="getStatusVariant(reservation.status)" size="sm">
@@ -128,7 +171,12 @@ interface Reservation {
                     </app-badge>
                   </td>
                   <td class="px-6 py-3 text-sm">
-                    <button (click)="editReservation(reservation)" class="text-primary hover:text-primary/80 font-medium">Edit</button>
+                    <button
+                      (click)="editReservation(reservation)"
+                      class="text-primary hover:text-primary/80 font-medium"
+                    >
+                      Edit
+                    </button>
                   </td>
                 </tr>
               </tbody>
@@ -169,12 +217,7 @@ interface Reservation {
             required
           />
 
-          <app-input
-            formControlName="date"
-            type="date"
-            label="Date"
-            required
-          />
+          <app-input formControlName="date" type="date" label="Date" required />
 
           <div class="grid grid-cols-2 gap-4">
             <app-input
@@ -183,12 +226,7 @@ interface Reservation {
               label="Start Time"
               [required]="true"
             />
-            <app-input
-              formControlName="endTime"
-              type="time"
-              label="End Time"
-              [required]="true"
-            />
+            <app-input formControlName="endTime" type="time" label="End Time" [required]="true" />
           </div>
 
           <app-input
@@ -209,7 +247,7 @@ export class ReservationsPage {
 
   spaces = ['Community Room', 'Gym', 'Pool', 'Party Room', 'Lounge', 'Tennis Court'];
 
-  spaceOptions = this.spaces.map(s => ({ value: s, label: s }));
+  spaceOptions = this.spaces.map((s) => ({ value: s, label: s }));
 
   calendarDates = Array.from({ length: 35 }, (_, i) => i + 1);
 
@@ -300,15 +338,15 @@ export class ReservationsPage {
   }
 
   getConfirmedCount(): number {
-    return this.reservations.filter(r => r.status === 'confirmed').length;
+    return this.reservations.filter((r) => r.status === 'confirmed').length;
   }
 
   getPendingCount(): number {
-    return this.reservations.filter(r => r.status === 'pending').length;
+    return this.reservations.filter((r) => r.status === 'pending').length;
   }
 
   getReservationsForDate(date: number): Reservation[] {
-    return this.reservations.filter(r => {
+    return this.reservations.filter((r) => {
       const d = new Date(r.date).getDate();
       return d === date;
     });

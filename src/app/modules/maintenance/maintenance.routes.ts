@@ -4,8 +4,6 @@ import { MaintenanceOrdersPage } from './pages/orders/maintenance-orders.page';
 export const maintenanceRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: MaintenanceOrdersPage },
-    ],
+    children: [{ path: '', component: MaintenanceOrdersPage }],
   },
 ];

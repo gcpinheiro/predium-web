@@ -4,8 +4,6 @@ import { FinanceOverviewPage } from './pages/overview/finance-overview.page';
 export const financeRoutes: Routes = [
   {
     path: '',
-    children: [
-      { path: '', component: FinanceOverviewPage },
-    ],
+    children: [{ path: '', component: FinanceOverviewPage }],
   },
 ];

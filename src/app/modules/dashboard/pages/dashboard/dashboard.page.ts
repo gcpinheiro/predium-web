@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent, ChartComponent, ChartData, BadgeComponent } from '../../../../shared/components/index';
+import {
+  CardComponent,
+  ChartComponent,
+  ChartData,
+  BadgeComponent,
+} from '../../../../shared/components/index';
 
 interface MetricCard {
   title: string;
@@ -22,7 +27,10 @@ interface MetricCard {
       </section>
 
       <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div *ngFor="let metric of metrics" class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div
+          *ngFor="let metric of metrics"
+          class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow"
+        >
           <div class="flex items-start justify-between">
             <div>
               <p class="text-sm text-gray-600 font-medium">{{ metric.title }}</p>
@@ -32,10 +40,7 @@ interface MetricCard {
             <div class="text-3xl">{{ metric.icon }}</div>
           </div>
           <div *ngIf="metric.trend" class="mt-4">
-            <app-badge
-              [variant]="metric.trend.positive ? 'success' : 'danger'"
-              size="sm"
-            >
+            <app-badge [variant]="metric.trend.positive ? 'success' : 'danger'" size="sm">
               <span *ngIf="metric.trend.positive">↑</span>
               <span *ngIf="!metric.trend.positive">↓</span>
               {{ metric.trend.value }}% vs last month
@@ -57,7 +62,10 @@ interface MetricCard {
       <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <app-card title="Recent Activities" padding="md">
           <div class="space-y-3">
-            <div *ngFor="let activity of activities" class="flex gap-3 pb-3 border-b border-gray-200 last:border-0 last:pb-0">
+            <div
+              *ngFor="let activity of activities"
+              class="flex gap-3 pb-3 border-b border-gray-200 last:border-0 last:pb-0"
+            >
               <div class="text-2xl flex-shrink-0">{{ activity.icon }}</div>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-medium text-secondary">{{ activity.title }}</p>
@@ -69,7 +77,10 @@ interface MetricCard {
 
         <app-card title="Pending Payments" padding="md">
           <div class="space-y-3">
-            <div *ngFor="let payment of pendingPayments" class="flex justify-between items-center pb-3 border-b border-gray-200 last:border-0 last:pb-0">
+            <div
+              *ngFor="let payment of pendingPayments"
+              class="flex justify-between items-center pb-3 border-b border-gray-200 last:border-0 last:pb-0"
+            >
               <div>
                 <p class="text-sm font-medium text-secondary">{{ payment.unit }}</p>
                 <p class="text-xs text-gray-500 mt-0.5">Due: {{ payment.dueDate }}</p>

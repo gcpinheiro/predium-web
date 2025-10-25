@@ -1,15 +1,30 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent, InputComponent } from '../../../../shared/components/index';
 
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, ButtonComponent, InputComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterLink,
+    ButtonComponent,
+    InputComponent,
+  ],
   template: `
-    <div class="min-h-screen bg-gradient-to-br from-primary to-accent flex items-center justify-center px-4">
+    <div
+      class="min-h-screen bg-gradient-to-br from-primary to-accent flex items-center justify-center px-4"
+    >
       <div class="w-full max-w-md">
         <div class="bg-white rounded-lg shadow-xl p-8">
           <div class="text-center mb-8">
@@ -39,7 +54,10 @@ import { ButtonComponent, InputComponent } from '../../../../shared/components/i
             <div class="text-center pt-4 border-t border-gray-200">
               <p class="text-gray-600 text-sm">
                 Remember your password?
-                <a routerLink="/auth/login" class="text-primary hover:text-primary/80 font-semibold">
+                <a
+                  routerLink="/auth/login"
+                  class="text-primary hover:text-primary/80 font-semibold"
+                >
                   Sign In
                 </a>
               </p>
@@ -49,20 +67,34 @@ import { ButtonComponent, InputComponent } from '../../../../shared/components/i
           <div *ngIf="submitted" class="text-center space-y-4">
             <div class="flex justify-center mb-4">
               <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                <svg
+                  class="w-8 h-8 text-green-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
                 </svg>
               </div>
             </div>
 
             <h2 class="text-xl font-semibold text-secondary">Check Your Email</h2>
             <p class="text-gray-600 text-sm">
-              We've sent a password reset link to {{ submittedEmail }}. Please check your email and click the link to reset your password.
+              We've sent a password reset link to {{ submittedEmail }}. Please check your email and
+              click the link to reset your password.
             </p>
 
             <p class="text-gray-600 text-sm pt-4">
               Didn't receive the email?
-              <button (click)="resetForm()" class="text-primary hover:text-primary/80 font-semibold">
+              <button
+                (click)="resetForm()"
+                class="text-primary hover:text-primary/80 font-semibold"
+              >
                 Try another email
               </button>
             </p>

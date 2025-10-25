@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { ButtonComponent, InputComponent } from '../../../../shared/components/index';
 
 @Component({
@@ -8,7 +14,9 @@ import { ButtonComponent, InputComponent } from '../../../../shared/components/i
   standalone: true,
   imports: [FormsModule, ReactiveFormsModule, RouterLink, ButtonComponent, InputComponent],
   template: `
-    <div class="min-h-screen bg-gradient-to-br from-primary to-accent flex items-center justify-center px-4">
+    <div
+      class="min-h-screen bg-gradient-to-br from-primary to-accent flex items-center justify-center px-4"
+    >
       <div class="w-full max-w-md">
         <div class="bg-white rounded-lg shadow-xl p-8">
           <div class="text-center mb-8">

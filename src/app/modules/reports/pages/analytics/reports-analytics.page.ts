@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent, ChartComponent, ChartData, ButtonComponent } from '../../../../shared/components/index';
+import {
+  CardComponent,
+  ChartComponent,
+  ChartData,
+  ButtonComponent,
+} from '../../../../shared/components/index';
 
 @Component({
   selector: 'app-reports-analytics',
@@ -17,16 +22,24 @@ import { CardComponent, ChartComponent, ChartData, ButtonComponent } from '../..
 
       <section class="space-y-6">
         <div class="flex gap-3 flex-wrap">
-          <button class="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium flex items-center gap-2">
+          <button
+            class="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium flex items-center gap-2"
+          >
             📊 Export as PDF
           </button>
-          <button class="px-6 py-2.5 border border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors font-medium flex items-center gap-2">
+          <button
+            class="px-6 py-2.5 border border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors font-medium flex items-center gap-2"
+          >
             📈 Export as Excel
           </button>
-          <button class="px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium flex items-center gap-2">
+          <button
+            class="px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium flex items-center gap-2"
+          >
             📧 Email Report
           </button>
-          <select class="px-4 py-2.5 border border-gray-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary">
+          <select
+            class="px-4 py-2.5 border border-gray-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary"
+          >
             <option value="">This Month</option>
             <option value="">Last Month</option>
             <option value="">Last Quarter</option>
@@ -61,7 +74,7 @@ import { CardComponent, ChartComponent, ChartData, ButtonComponent } from '../..
           <div class="space-y-4">
             <div class="flex justify-between items-center pb-2 border-b border-gray-200">
               <span class="text-sm text-gray-600">Average Rent/Month</span>
-              <span class="font-bold text-secondary">\$1,450</span>
+              <span class="font-bold text-secondary">$1,450</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b border-gray-200">
               <span class="text-sm text-gray-600">Occupancy Rate</span>
@@ -103,19 +116,19 @@ import { CardComponent, ChartComponent, ChartData, ButtonComponent } from '../..
           <div class="space-y-4">
             <div class="flex justify-between items-center pb-2 border-b border-gray-200">
               <span class="text-sm text-gray-600">Total Revenue</span>
-              <span class="font-bold text-green-600">\$210,500</span>
+              <span class="font-bold text-green-600">$210,500</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b border-gray-200">
               <span class="text-sm text-gray-600">Total Expenses</span>
-              <span class="font-bold text-red-600">\$67,300</span>
+              <span class="font-bold text-red-600">$67,300</span>
             </div>
             <div class="flex justify-between items-center pb-2 border-b border-gray-200">
               <span class="text-sm text-gray-600">Outstanding Payments</span>
-              <span class="font-bold text-red-600">\$8,750</span>
+              <span class="font-bold text-red-600">$8,750</span>
             </div>
             <div class="flex justify-between items-center">
               <span class="text-sm text-gray-600">Net Income</span>
-              <span class="font-bold text-green-600">\$143,200</span>
+              <span class="font-bold text-green-600">$143,200</span>
             </div>
           </div>
         </app-card>
@@ -125,32 +138,48 @@ import { CardComponent, ChartComponent, ChartData, ButtonComponent } from '../..
         <h2 class="text-2xl font-bold text-secondary">Report Types</h2>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer">
+          <div
+            class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer"
+          >
             <div class="text-3xl mb-3">📊</div>
             <h3 class="text-lg font-semibold text-secondary">Financial Report</h3>
             <p class="text-sm text-gray-600 mt-2">Income, expenses, and cash flow analysis</p>
-            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">Generate Report →</button>
+            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">
+              Generate Report →
+            </button>
           </div>
 
-          <div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer">
+          <div
+            class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer"
+          >
             <div class="text-3xl mb-3">👥</div>
             <h3 class="text-lg font-semibold text-secondary">Resident Report</h3>
             <p class="text-sm text-gray-600 mt-2">Occupancy, demographics, and lease details</p>
-            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">Generate Report →</button>
+            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">
+              Generate Report →
+            </button>
           </div>
 
-          <div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer">
+          <div
+            class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer"
+          >
             <div class="text-3xl mb-3">🔧</div>
             <h3 class="text-lg font-semibold text-secondary">Maintenance Report</h3>
             <p class="text-sm text-gray-600 mt-2">Work orders, costs, and provider performance</p>
-            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">Generate Report →</button>
+            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">
+              Generate Report →
+            </button>
           </div>
 
-          <div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer">
+          <div
+            class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer"
+          >
             <div class="text-3xl mb-3">💰</div>
             <h3 class="text-lg font-semibold text-secondary">Payment Report</h3>
             <p class="text-sm text-gray-600 mt-2">Collections, delinquency, and payment trends</p>
-            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">Generate Report →</button>
+            <button class="mt-4 text-primary hover:text-primary/80 font-medium text-sm">
+              Generate Report →
+            </button>
           </div>
         </div>
       </section>

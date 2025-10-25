@@ -12,10 +12,7 @@ import { SidebarComponent, SidebarItem, HeaderComponent } from '../../components
       <app-sidebar [items]="sidebarItems" />
 
       <div class="flex-1 flex flex-col ml-64">
-        <app-header
-          title="Dashboard"
-          subtitle="Welcome to Predium Management System"
-        />
+        <app-header title="Dashboard" subtitle="Welcome to Predium Management System" />
 
         <main class="flex-1 overflow-auto pt-24 px-8 pb-8">
           <router-outlet />

@@ -4,7 +4,7 @@ import { MainLayoutComponent } from './shared/layouts/main-layout/main-layout.co
 export const routes: Routes = [
   {
     path: 'auth',
-    loadChildren: () => import('./modules/auth/auth.routes').then(m => m.authRoutes),
+    loadChildren: () => import('./modules/auth/auth.routes').then((m) => m.authRoutes),
   },
   {
     path: '',
@@ -12,39 +12,46 @@ export const routes: Routes = [
     children: [
       {
         path: 'dashboard',
-        loadChildren: () => import('./modules/dashboard/dashboard.routes').then(m => m.dashboardRoutes),
+        loadChildren: () =>
+          import('./modules/dashboard/dashboard.routes').then((m) => m.dashboardRoutes),
       },
       {
         path: 'condominiums',
-        loadChildren: () => import('./modules/condominiums/condominiums.routes').then(m => m.condominiumsRoutes),
+        loadChildren: () =>
+          import('./modules/condominiums/condominiums.routes').then((m) => m.condominiumsRoutes),
       },
       {
         path: 'residents',
-        loadChildren: () => import('./modules/residents/residents.routes').then(m => m.residentsRoutes),
+        loadChildren: () =>
+          import('./modules/residents/residents.routes').then((m) => m.residentsRoutes),
       },
       {
         path: 'finance',
-        loadChildren: () => import('./modules/finance/finance.routes').then(m => m.financeRoutes),
+        loadChildren: () => import('./modules/finance/finance.routes').then((m) => m.financeRoutes),
       },
       {
         path: 'maintenance',
-        loadChildren: () => import('./modules/maintenance/maintenance.routes').then(m => m.maintenanceRoutes),
+        loadChildren: () =>
+          import('./modules/maintenance/maintenance.routes').then((m) => m.maintenanceRoutes),
       },
       {
         path: 'communication',
-        loadChildren: () => import('./modules/communication/communication.routes').then(m => m.communicationRoutes),
+        loadChildren: () =>
+          import('./modules/communication/communication.routes').then((m) => m.communicationRoutes),
       },
       {
         path: 'reservations',
-        loadChildren: () => import('./modules/reservations/reservations.routes').then(m => m.reservationsRoutes),
+        loadChildren: () =>
+          import('./modules/reservations/reservations.routes').then((m) => m.reservationsRoutes),
       },
       {
         path: 'reports',
-        loadChildren: () => import('./modules/reports/reports.routes').then(m => m.reportsRoutes),
+        loadChildren: () => import('./modules/reports/reports.routes').then((m) => m.reportsRoutes),
       },
       {
         path: 'settings',
-        loadChildren: () => import('./modules/settings/settings.routes').then(m => m.settingsRoutes),
+        loadChildren: () =>
+          import('./modules/settings/settings.routes').then((m) => m.settingsRoutes),
       },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
