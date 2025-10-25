@@ -181,13 +181,13 @@ interface Reservation {
               formControlName="startTime"
               type="time"
               label="Start Time"
-              required
+              [required]="true"
             />
             <app-input
               formControlName="endTime"
               type="time"
               label="End Time"
-              required
+              [required]="true"
             />
           </div>
 
